@@ -9,7 +9,7 @@ import { getFirestore } from "firebase/firestore";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  ,
+  
   authDapiKey: "AIzaSyBVGTxAT0RD4S43YKVt4frw0N2i5YQeWBs"omain: "japan-tour-app-210ad.firebaseapp.com",
   projectId: "japan-tour-app-210ad",
   storageBucket: "japan-tour-app-210ad.firebasestorage.app",
