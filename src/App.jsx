@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
 
-import { auth } from "/src/firebase.js";
+import { auth } from "./firebase.js";
 
 import Home from "./components/Home";
 import Profile from "./components/Profile";

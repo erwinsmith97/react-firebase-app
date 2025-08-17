@@ -1,4 +1,6 @@
 import React from "react";
+import { auth } from "../firebase.js";
+
 export default function Profile({ user }) {
   return (
     <div>
