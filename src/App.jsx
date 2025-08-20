@@ -1,6 +1,6 @@
 // src/App.jsx
 import React, { useEffect, useState } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
 
 import { auth } from "./firebase.js";
@@ -36,11 +36,13 @@ const App = () => {
             <Route path="/" element={<Home />} />
             <Route path="/add" element={<AddPost />} />
             <Route path="/profile" element={<Profile user={user} />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </>
         ) : (
           <>
             <Route path="/" element={<WelcomeScreen />} />
             <Route path="/signin" element={<SignIn />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </>
         )}
       </Routes>
