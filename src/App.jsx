@@ -14,31 +14,37 @@ import BottomTabBar from "./components/BottomTabBar";
 
 const App = () => {
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (u) => setUser(u));
+    const unsub = onAuthStateChanged(auth, (u) => {
+      setUser(u);
+      setLoading(false);
+    });
     return () => unsub();
   }, []);
 
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <Router>
-      {user ? (
-        <>
-          <Routes>
+      <Routes>
+        {user ? (
+          <>
             <Route path="/" element={<Home />} />
             <Route path="/add" element={<AddPost />} />
             <Route path="/profile" element={<Profile user={user} />} />
-          </Routes>
-          <BottomTabBar />
-        </>
-      ) : (
-        <>
-          <WelcomeScreen />
-          <Routes>
+          </>
+        ) : (
+          <>
+            <Route path="/" element={<WelcomeScreen />} />
             <Route path="/signin" element={<SignIn />} />
-          </Routes>
-        </>
-      )}
+          </>
+        )}
+      </Routes>
+      {user && <BottomTabBar />}
     </Router>
   );
 };
