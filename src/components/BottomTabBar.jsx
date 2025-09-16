@@ -1,44 +1,54 @@
+
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { auth } from "../firebase.js";
-
-
-const Tab = ({ to, label }) => {
-  const loc = useLocation();
-  const active = loc.pathname === to;
-  return (
-    <Link
-      to={to}
-      style={{
-        padding: "10px 16px",
-        textDecoration: "none",
-        borderBottom: active ? "2px solid currentColor" : "2px solid transparent",
-      }}
-    >
-      {label}
-    </Link>
-  );
-};
 
 export default function BottomTabBar() {
+  const location = useLocation();
+  
+  const tabStyle = {
+    flex: 1,
+    textAlign: 'center',
+    padding: '12px',
+    textDecoration: 'none',
+    color: '#666',
+    borderTop: '2px solid transparent'
+  };
+  
+  const activeTabStyle = {
+    ...tabStyle,
+    color: '#007bff',
+    borderTopColor: '#007bff'
+  };
+
   return (
-    <nav
-      style={{
-        position: "fixed",
-        bottom: 0,
-        left: 0,
-        right: 0,
-        display: "flex",
-        gap: 16,
-        justifyContent: "center",
-        padding: 12,
-        borderTop: "1px solid #eee",
-        background: "#fff",
-      }}
-    >
-      <Tab to="/" label="Home" />
-      <Tab to="/add" label="Add" />
-      <Tab to="/profile" label="Profile" />
-    </nav>
+    <div style={{
+      position: 'fixed',
+      bottom: 0,
+      left: 0,
+      right: 0,
+      backgroundColor: 'white',
+      borderTop: '1px solid #ddd',
+      display: 'flex',
+      zIndex: 1000
+    }}>
+      <Link 
+        to="/" 
+        style={location.pathname === '/' ? activeTabStyle : tabStyle}
+      >
+        Home
+      </Link>
+      <Link 
+        to="/add" 
+        style={location.pathname === '/add' ? activeTabStyle : tabStyle}
+      >
+        Add Post
+      </Link>
+      <Link 
+        to="/profile" 
+        style={location.pathname === '/profile' ? activeTabStyle : tabStyle}
+      >
+        Profile
+      </Link>
+    </div>
   );
 }
